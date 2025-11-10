@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon -->
+    <link rel="icon" type="icon" href="assets/images/favicon.png" />
+    <title>404 - Page not found</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">    
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="node_modules/swiper/swiper-bundle.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+    <!-- Header -->
+  <div id="header-placeholder"></div>
+    <!-- Mobile menu -->
+    <nav id="mobile-menu-placeholder" class="mobile-menu hidden flex flex-col items-center space-y-8 lg:hidden">
+      <ul class="w-full">
+          <li><a href="index.html" class="hover:text-secondary font-bold block py-2">Home</a></li>
+
+          <!-- Men Dropdown -->
+          <li class="relative group" x-data="{ open: false }">
+              <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+                <span>Men</span>
+                <span @click.stop="open = !open">
+                    <i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i>
+                </span>
+              </a>
+              <ul class="mobile-dropdown-menu" x-show="open" x-transition class="space-y-2">
+                  <li><a href="shop.html" class="hover:text-secondary font-bold block pt-2 pb-3">Shop Men</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 1</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 2</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 3</a></li>
+              </ul>
+          </li>
+
+          <!-- Women Dropdown -->
+          <li class="relative group" x-data="{ open: false }">
+              <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+                    <span>Women</span>
+                    <span @click.stop="open = !open">
+                        <i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i>
+                    </span>
+              </a>
+              <ul class="mobile-dropdown-menu" x-show="open" x-transition class="pl-4 space-y-2">
+                  <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop Women</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 1</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 2</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 3</a></li>
+              </ul>
+          </li>
+
+          <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop</a></li>
+          <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Product</a></li>
+          <li><a href="404.html" class="hover:text-secondary font-bold block py-2">404 page</a></li>
+          <li><a href="checkout.html" class="hover:text-secondary font-bold block py-2">Checkout</a></li>
+      </ul>
+      <div class="flex flex-col mt-6 space-y-2 items-center">
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Register</a>
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Login</a>
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Cart -&nbsp;<span>5</span>&nbsp;items</a>
+      </div>
+      <!-- Search field -->
+      <div 
+          class="  top-full right-0 mt-2 w-full bg-white shadow-lg p-2 rounded">
+          <input type="text" class="w-full p-2 border border-gray-300 rounded"
+              placeholder="Search for products...">
+      </div>
+    </nav>
+
+    <!-- 404 -->
+    <section id="404-page" class="bg-white py-16 flex items-center justify-center min-h-screen">
+        <div class="mx-auto max-w-screen-lg px-4 md:px-8">
+            <div class="grid gap-8 sm:grid-cols-2">
+                <!-- content - start -->
+                <div class="flex flex-col items-center justify-center sm:items-start md:py-24 lg:py-32">
+                    <h1 class="text-4xl font-bold text-primary mb-5">404 - Page Not Found</h1>
+                    <p class="text-gray-txt mb-5">The page you are looking for might have been removed, renamed, or is temporarily unavailable.</p>
+                        <a href="/" class="bg-primary hover:bg-transparent border border-transparent hover:border-primary text-white hover:text-primary font-semibold px-4 py-2 rounded-full inline-block">Go back</a>
+                </div>
+                <!-- content - end -->
+                <!-- image - start -->
+                <div class="relative h-80 overflow-hidden rounded-lg bg-gray-100 shadow-lg md:h-auto">
+                    <img src="assets/images/404.jpg" alt="Image" class="w-full h-auto">
+                </div>
+                <!-- image - end -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+        <!-- Footer -->
+    <div id="footer-placeholder"></div>
+ <script>
+    // load header + footer
+    Promise.all([
+      fetch("header.html").then(r => r.text()),
+      fetch("footer.html").then(r => r.text())
+    ])
+    .then(([header, footer]) => {
+      document.getElementById("header-placeholder").innerHTML = header;
+      document.getElementById("footer-placeholder").innerHTML = footer;
+    })
+    .catch(err => console.error("Include error:", err));
+  </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

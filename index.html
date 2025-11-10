@@ -1,0 +1,479 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon -->
+    <link rel="icon" type="icon" href="assets/images/favicon.png" />
+    <title>Home page</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">    
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body>
+    <!-- Header -->
+  <div id="header-placeholder"></div>
+    <!-- Mobile menu -->
+    <nav id="mobile-menu-placeholder" class="mobile-menu hidden flex flex-col items-center space-y-8 lg:hidden">
+      <ul class="w-full">
+          <li><a href="index.html" class="hover:text-secondary font-bold block py-2">Home</a></li>
+
+          <!-- Men Dropdown -->
+          <li class="relative group" x-data="{ open: false }">
+              <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+                <span>Men</span>
+                <span @click.stop="open = !open">
+                    <i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i>
+                </span>
+              </a>
+              <ul class="mobile-dropdown-menu" x-show="open" x-transition class="space-y-2">
+                  <li><a href="shop.html" class="hover:text-secondary font-bold block pt-2 pb-3">Shop Men</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 1</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 2</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 3</a></li>
+              </ul>
+          </li>
+
+          <!-- Women Dropdown -->
+          <li class="relative group" x-data="{ open: false }">
+              <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+                    <span>Women</span>
+                    <span @click.stop="open = !open">
+                        <i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i>
+                    </span>
+              </a>
+              <ul class="mobile-dropdown-menu" x-show="open" x-transition class="pl-4 space-y-2">
+                  <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop Women</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 1</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 2</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 3</a></li>
+              </ul>
+          </li>
+
+          <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop</a></li>
+          <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Product</a></li>
+          <li><a href="404.html" class="hover:text-secondary font-bold block py-2">404 page</a></li>
+          <li><a href="checkout.html" class="hover:text-secondary font-bold block py-2">Checkout</a></li>
+      </ul>
+      <div class="flex flex-col mt-6 space-y-2 items-center">
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Register</a>
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Login</a>
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Cart -&nbsp;<span>5</span>&nbsp;items</a>
+      </div>
+      <!-- Search field -->
+      <div 
+          class="  top-full right-0 mt-2 w-full bg-white shadow-lg p-2 rounded">
+          <input type="text" class="w-full p-2 border border-gray-300 rounded"
+              placeholder="Search for products...">
+      </div>
+    </nav>
+
+    <!-- Slider -->
+<section id="product-slider">
+  <div class="swiper main-slider">
+    <div class="swiper-wrapper">
+      <!-- Slide 1 -->
+      <div class="swiper-slide">
+  <img src="assets/images/main-slider/2.jpg" alt="Lunettes de vue">
+  <div class="swiper-slide-content">
+    <h2 class="text-3xl md:text-7xl font-bold text-white mb-2 md:mb-4">Lunettes de vue</h2>
+    <p class="mb-4 text-white md:text-2xl">
+      Découvrez le confort et le style avec <br>notre dernière collection de lunettes médicales.
+    </p>
+    <a href="/" class="bg-primary hover:bg-transparent text-white hover:text-white border border-transparent hover:border-white font-semibold px-4 py-2 rounded-full inline-block">
+      Acheter maintenant
+    </a>
+  </div>
+</div>
+
+      <!-- Slide 2 -->
+      <div class="swiper-slide">
+  <img src="assets/images/main-slider/5.jpg" alt="Lunettes de soleil">
+  <div class="swiper-slide-content">
+    <h2 class="text-3xl md:text-7xl font-bold text-white mb-2 md:mb-4">Lunettes de soleil</h2>
+    <p class="mb-4 text-white md:text-2xl">
+      Découvrez les dernières tendances en matière de <br>lunettes de soleil élégantes et modernes.
+    </p>
+    <a href="/" class="bg-white hover:bg-transparent text-black hover:text-white font-semibold px-4 py-2 rounded-full inline-block border border-transparent hover:border-white">
+      Acheter maintenant
+    </a>
+  </div>
+</div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide">
+  <img src="assets/images/main-slider/lenses.jpg" alt="Lentilles de contact">
+  <div class="swiper-slide-content">
+    <h2 class="text-3xl md:text-7xl font-bold text-white mb-2 md:mb-4">Lentilles de contact</h2>
+    <p class="mb-4 text-white md:text-2xl">
+      Profitez d'une vision claire et confortable avec <br>notre collection de lentilles de contact de haute qualité.
+    </p>
+    <a href="/" class="bg-primary hover:bg-transparent text-white hover:text-white border border-transparent hover:border-white font-semibold px-4 py-2 rounded-full inline-block">
+      Acheter maintenant
+    </a>
+  </div>
+</div>
+
+    </div>
+    <!-- Navigation -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+    <!-- Pagination -->
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<!-- Product banner section -->
+   
+<section id="product-banners" class="py-8">
+       <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl md:text-5xl font-bold mb-4">Découvrez <span class="text-primary">Nos</span> Lunettes</h2>
+  </div>
+
+    <div class="container mx-auto py-10">
+        <div class="flex flex-wrap -mx-4">
+          
+            <!-- Category 1: Hommes -->
+            <div class="w-full sm:w-1/3 px-4 mb-8">
+                <div class="category-banner relative overflow-hidden rounded-lg shadow-lg group">
+                    <img src="assets/images/M.jpg" alt="Hommes" class="w-full h-auto">
+                    <div class="absolute inset-0 bg-gray-light bg-opacity-50"></div>
+                    <div
+                        class="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-4">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4">Hommes</h2>
+                        <a href="/"
+                            class="bg-primary hover:bg-transparent border border-transparent hover:border-white text-white hover:text-white font-semibold px-4 py-2 rounded-full inline-block">
+                            Acheter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Category 2: Femmes -->
+            <div class="w-full sm:w-1/3 px-4 mb-8">
+                <div class="category-banner relative overflow-hidden rounded-lg shadow-lg group">
+                    <img src="assets/images/V2.jpg" alt="Femmes" class="w-full h-auto">
+                    <div class="absolute inset-0 bg-gray-light bg-opacity-50"></div>
+                    <div
+                        class="category-text absolute inset-0 flex flex-col items-center justify-center text-center text-white p-4 transition duration-300">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4">Femmes</h2>
+                        <a href="/"
+                            class="bg-primary hover:bg-transparent border border-transparent hover:border-white text-white hover:text-white font-semibold px-4 py-2 rounded-full inline-block">
+                            Acheter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Category 3: Enfants -->
+            <div class="w-full sm:w-1/3 px-4 mb-8">
+                <div class="category-banner relative overflow-hidden rounded-lg shadow-lg group">
+                    <img src="assets/images/V3.jpg" alt="Enfants" class="w-full h-auto">
+                    <div class="absolute inset-0 bg-gray-light bg-opacity-50"></div>
+                    <div
+                        class="category-text absolute inset-0 flex flex-col items-center justify-center text-center text-white p-4 transition duration-300">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4">Enfants</h2>
+                        <a href="/"
+                            class="bg-primary hover:bg-transparent border border-transparent hover:border-white text-white hover:text-white font-semibold px-4 py-2 rounded-full inline-block">
+                            Acheter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Popular product section -->
+    <section id="popular-products">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-8">Popular products</h2>
+            <div class="flex flex-wrap -mx-4">
+                <!-- Product 1 -->
+                <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-8">
+                  <div class="bg-white p-3 rounded-lg shadow-lg">
+                    <img src="assets/images/products/1.jpg" alt="Product 1" class="w-full object-cover mb-4 rounded-lg">
+                    <a href="#" class="text-lg font-semibold mb-2">Summer black dress</a>
+                    <p class="my-2">Women</p>
+                    <div class="flex items-center mb-4">
+                      <span class="text-lg font-bold text-primary">$19.99</span>
+                      <span class="text-sm line-through ml-2">$24.99</span>
+                    </div>
+                    <button class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Add to Cart</button>
+                  </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-8">
+                  <div class="bg-white p-3 rounded-lg shadow-lg">
+                    <img src="assets/images/products/2.jpg" alt="Product 2" class="w-full object-cover mb-4 rounded-lg">
+                    <a href="#" class="text-lg font-semibold mb-2">Black suit</a>
+                    <p class=" my-2">Women</p>
+                    <div class="flex items-center mb-4">
+                      <span class="text-lg font-bold text-gray-900">$29.99</span>
+                    </div>
+                    <button class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Add to Cart</button>
+                  </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-8">
+                  <div class="bg-white p-3 rounded-lg shadow-lg">
+                    <img src="assets/images/products/3.jpg" alt="Product 3" class="w-full object-cover mb-4 rounded-lg">
+                    <a href="#" class="text-lg font-semibold mb-2">Black long dress</a>
+                    <p class=" my-2">Women, Accessories</p>
+                    <div class="flex items-center mb-4">
+                      <span class="text-lg font-bold text-gray-900">$15.99</span>
+                      <span class="text-sm line-through  ml-2">$19.99</span>
+                    </div>
+                    <button class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Add to Cart</button>
+                  </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-8">
+                  <div class="bg-white p-3 rounded-lg shadow-lg">
+                    <img src="assets/images/products/4.jpg" alt="Product 4" class="w-full object-cover mb-4 rounded-lg">
+                    <a href="#" class="text-lg font-semibold">Black leather jacket</a>
+                    <p class="my-2">Women</p>
+                    <div class="flex items-center mb-4">
+                        <span class="text-lg font-bold text-primary">$39.99</span>
+                        <span class="text-sm line-through ml-2">$49.99</span>
+                    </div>
+                    <button class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+        </div>
+    </section>
+
+    <!-- Latest product section -->
+    <section id="latest-products" class="py-10">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-8">Latest products</h2>
+            <div class="flex flex-wrap -mx-4">
+                <!-- Product 1 -->
+                <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-8">
+                  <div class="bg-white p-3 rounded-lg shadow-lg">
+                    <img src="assets/images/products/5.jpg" alt="Product 1" class="w-full object-cover mb-4 rounded-lg">
+                    <a href="#" class="text-lg font-semibold mb-2">Blue women's suit</a>
+                    <p class=" my-2">Women</p>
+                    <div class="flex items-center mb-4">
+                      <span class="text-lg font-bold text-primary">$19.99</span>
+                      <span class="text-sm line-through ml-2">$24.99</span>
+                    </div>
+                    <button class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Add to Cart</button>
+                  </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-8">
+                  <div class="bg-white p-3 rounded-lg shadow-lg">
+                    <img src="assets/images/products/6.jpg" alt="Product 2" class="w-full object-cover mb-4 rounded-lg">
+                    <a href="#" class="text-lg font-semibold mb-2">White shirt with long sleeves</a>
+                    <p class=" my-2">Women</p>
+                    <div class="flex items-center mb-4">
+                      <span class="text-lg font-bold text-gray-900">$29.99</span>
+                    </div>
+                    <button class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Add to Cart</button>
+                  </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-8">
+                  <div class="bg-white p-3 rounded-lg shadow-lg">
+                    <img src="assets/images/products/7.jpg" alt="Product 3" class="w-full object-cover mb-4 rounded-lg">
+                    <a href="#" class="text-lg font-semibold mb-2">Yellow men's suit</a>
+                    <p class="my-2">Men</p>
+                    <div class="flex items-center mb-4">
+                      <span class="text-lg font-bold text-gray-900">$15.99</span>
+                      <span class="text-sm line-through  ml-2">$19.99</span>
+                    </div>
+                    <button class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Add to Cart</button>
+                  </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-8">
+                  <div class="bg-white p-3 rounded-lg shadow-lg">
+                    <img src="assets/images/products/8.jpg" alt="Product 4" class="w-full object-cover mb-4 rounded-lg">
+                    <a href="#" class="text-lg font-semibold mb-2">Red dress</a>
+                    <p class="my-2">Women</p>
+                    <div class="flex items-center mb-4">
+                        <span class="text-lg font-bold text-primary">$39.99</span>
+                        <span class="text-sm line-through ml-2">$49.99</span>
+                    </div>
+                    <button class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+        </div>
+    </section>
+
+    <!-- Brand section 
+    <section id="brands" class="bg-white py-16 px-4">
+        <div class="container mx-auto max-w-screen-xl px-4 testimonials">
+          <div class="text-center mb-12 lg:mb-20">
+            <h2 class="text-5xl font-bold mb-4">Discover <span class="text-primary">Our Brands</span></h2>
+            <p class="my-7">Explore the top brands we feature in our store</p>
+        </div>
+            <div class="swiper brands-swiper-slider">
+                <div class="swiper-wrapper">
+                    <!-- Brand Logo 1 
+                    <div class="swiper-slide flex-none bg-gray-200 flex items-center justify-center rounded-md">
+                        <img src="/assets/images/brands/html.svg" alt="Client Logo" class="max-h-full max-w-full">
+                    </div>
+
+                
+                    <div class="swiper-slide flex-none bg-gray-200 flex items-center justify-center rounded-md">
+                        <img src="/assets/images/brands/js.svg" alt="Client Logo" class="max-h-full max-w-full">
+                    </div>
+
+                    
+                    <div class="swiper-slide flex-none bg-gray-200 flex items-center justify-center rounded-md">
+                        <img src="/assets/images/brands/laravel.svg" alt="Client Logo" class="max-h-full max-w-full">
+                    </div>
+
+                 
+                    <div class="swiper-slide flex-none bg-gray-200 flex items-center justify-center rounded-md">
+                        <img src="/assets/images/brands/php.svg" alt="Client Logo" class="max-h-full max-w-full">
+                    </div>
+
+                    <div class="swiper-slide flex-none bg-gray-200 flex items-center justify-center rounded-md">
+                        <img src="/assets/images/brands/react.svg" alt="Client Logo" class="max-h-full max-w-full">
+                    </div>
+
+               
+                    <div class="swiper-slide flex-none bg-gray-200 flex items-center justify-center rounded-md">
+                        <img src="/assets/images/brands/tailwind.svg" alt="Client Logo" class="max-h-full max-w-full">
+                    </div>
+
+             
+                    <div class="swiper-slide flex-none bg-gray-200 flex items-center justify-center rounded-md">
+                      <img src="/assets/images/brands/typescript.svg" alt="Client Logo" class="max-h-full max-w-full">
+                    </div>
+                </div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+    </section>-->
+
+    <!-- Banner section -->
+    <section id="banner" class="relative my-16">
+        <div class="container mx-auto px-4 py-20 rounded-lg relative bg-cover bg-center" style="background-image: url('assets/images/B.jpg');">
+            <div class="absolute inset-0 bg-black opacity-40 rounded-lg"></div>
+            <div class="relative flex flex-col items-center justify-center h-full text-center text-white py-20">
+                <h2 class="text-4xl font-bold mb-4">Welcome to Our Shop</h2>
+                <div class="flex space-x-4">
+                    <a href="#" class="bg-primary hover:bg-transparent text-white hover:text-primary border border-transparent hover:border-primary font-semibold px-4 py-2 rounded-full inline-block">Shop Now</a>
+                    <a href="#" class="bg-primary hover:bg-transparent text-white hover:text-primary border border-transparent hover:border-primary font-semibold px-4 py-2 rounded-full inline-block">New Arrivals</a>
+                    <a href="#" class="bg-primary hover:bg-transparent text-white hover:text-primary border border-transparent hover:border-primary font-semibold px-4 py-2 rounded-full inline-block">Sale</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog section -->
+    <section class="py-16">
+      <div class="text-center mb-12 lg:mb-20">
+          <h2 class="text-5xl font-bold mb-4">Discover <span class="text-primary">Our</span> Blog</h2>
+          <p class="my-7">Stay updated with the latest trends, tips, and stories in the world of fashion</p>
+      </div>
+      <div class="relative items-center w-full px-5 py-12 mx-auto md:px-12 lg:px-24 max-w-7xl">
+          <div class="grid w-full grid-cols-1 gap-6 mx-auto lg:grid-cols-3">
+              <div class="flex flex-col p-6 bg-white rounded-xl shadow-lg">
+                  <img class="object-cover object-center w-full mb-8 rounded-xl" src="/assets/images/fashion-trends.jpg" alt="blog">
+                  <h2 class="mb-2 text-xs font-semibold tracking-widest text-primary uppercase">Fashion Trends</h2>
+                  <h1 class="mb-4 text-2xl font-semibold leading-none tracking-tighter text-gray-dark lg:text-3xl">Latest Shirt Trends for 2024</h1>
+                  <p class="flex-grow text-base font-medium leading-relaxed text-gray-txt">Explore the hottest shirt trends of 2024. From bold prints to classic styles, stay ahead of the fashion curve with our expert insights.</p>
+                  <div class="mt-8">
+                      <a href="#" class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Read more</a>
+                  </div>
+              </div>
+              <div class="flex flex-col p-6 bg-white rounded-xl shadow-lg">
+                  <img class="object-cover object-center w-full mb-8 rounded-xl" src="/assets/images/stylisng-tips.jpg" alt="blog">
+                  <h2 class="mb-2 text-xs font-semibold tracking-widest text-primary uppercase">Styling Tips</h2>
+                  <h1 class="mb-4 text-2xl font-semibold leading-none tracking-tighter text-gray-dark lg:text-3xl">How to Style Your Shirt for Any Occasion</h1>
+                  <p class="flex-grow text-base font-medium leading-relaxed text-gray-txt">Learn how to style your shirt for different occasions, whether it's a casual day out or a formal event. Get tips from fashion experts.</p>
+                  <div class="mt-8">
+                      <a href="#" class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Read more</a>
+                  </div>
+              </div>
+              <div class="flex flex-col p-6 bg-white rounded-xl shadow-lg">
+                  <img class="object-cover object-center w-full mb-8 rounded-xl" src="/assets/images/customer-stories.jpg" alt="blog">
+                  <h2 class="mb-2 text-xs font-semibold tracking-widest text-primary uppercase">Customer Stories</h2>
+                  <h1 class="mb-4 text-2xl font-semibold leading-none tracking-tighter text-gray-dark lg:text-3xl">Real Stories from Our Happy Customers</h1>
+                  <p class="flex-grow text-base font-medium leading-relaxed text-gray-txt">Read about the experiences of our customers. Discover how our shirts have made a difference in their lives and their personal style.</p>
+                  <div class="mt-8">
+                      <a href="#" class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">Read more</a>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Subscribe section -->
+    <section id="subscribe" class="py-6 lg:py-24 bg-white border-t border-gray-line">
+      <div class="container mx-auto">
+          <div class="flex flex-col items-center rounded-lg p-4 sm:p-0 ">
+              <div class="mb-8">
+                  <h2 class="text-center text-xl font-bold sm:text-2xl lg:text-left lg:text-3xl">Join our newsletter and <span class="text-primary">get $50 discount</span> for your first order
+                  </h2>
+              </div>
+              <div class="flex flex-col items-center w-96 ">
+                  <form class="flex w-full gap-2">
+                      <input placeholder="Enter your email address"
+                             class="w-full flex-1 rounded-full px-3 py-2 border border-gray-300 text-gray-700 placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary" />
+                      <button
+                          class="bg-primary border border-primary hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full">Subscribe</button>
+                  </form>
+              </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+ <script>
+    // load header + footer
+    Promise.all([
+      fetch("header.html").then(r => r.text()),
+      fetch("footer.html").then(r => r.text())
+    ])
+    .then(([header, footer]) => {
+      document.getElementById("header-placeholder").innerHTML = header;
+      document.getElementById("footer-placeholder").innerHTML = footer;
+    })
+    .catch(err => console.error("Include error:", err));
+  </script>
+
+    <!-- Load scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    
+    <!-- Load header and footer first -->
+    <script>
+      // Load header and footer
+      Promise.all([
+        fetch("header.html").then(r => r.text()),
+        fetch("footer.html").then(r => r.text())
+      ])
+      .then(([header, footer]) => {
+        // Insert header and footer
+        document.getElementById("header-placeholder").innerHTML = header;
+        document.getElementById("footer-placeholder").innerHTML = footer;
+        
+        // Load main script after header is inserted
+        const script = document.createElement('script');
+        script.src = 'assets/js/script.js';
+        document.body.appendChild(script);
+      })
+      .catch(err => console.error("Error loading header/footer:", err));
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,427 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a {
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Sticky Header Styles */
+header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 9999 !important; /* Very high z-index to ensure it stays on top */
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    background-color: #006e9f;
+    height: 80px; /* Fixed height for the header */
+    transform: translateZ(0); /* Force hardware acceleration */
+}
+
+/* Add padding to body to prevent content from being hidden behind the fixed header */
+body {
+    padding-top: 80px;
+}
+
+/* Main content wrapper */
+main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ensure smooth scrolling for anchor links */
+html {
+    scroll-padding-top: 100px;
+    scroll-behavior: smooth;
+}
+
+/* Fix for slider section */
+#product-slider {
+    margin-top: 0;
+    position: relative;
+    z-index: 0;
+}
+
+/* Ensure no other elements can appear above the header */
+* {
+    position: static;
+}
+
+/* Specific elements that might have high z-index */
+.swiper-container,
+.swiper-wrapper,
+.swiper-slide,
+.mobile-menu,
+.dropdown-menu,
+.modal {
+    z-index: auto !important;
+}
+
+.mobile-menu {
+    padding: 2rem;
+}
+
+.dropdown-enter-active,
+.dropdown-leave-active {
+    transition: opacity 0.1s ease-out, transform 0.1s ease-out;
+}
+.dropdown-enter-from,
+.dropdown-leave-to {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.mobile-menu ul {
+    width: 100%;
+    text-align: center;
+}
+
+.mobile-menu li {
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+}
+
+.mobile-dropdown-menu li{
+    border-bottom: none;
+    border-top: 1px solid #e0e0e0;
+}
+
+.mobile-dropdown-menu li:last-child {
+    padding-bottom: 0;
+}
+
+.mobile-dropdown-menu{
+   margin-top: 12px;
+}
+
+/* Main Slider Styles */
+#product-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.main-slider {
+    width: 100%;
+    height: 100%;
+}
+
+.main-slider .swiper-slide {
+    position: relative;
+    width: 100%;
+    height: 500px; /* Adjust height as needed */
+}
+
+.main-slider .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.swiper-slide-content {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    z-index: 2;
+    max-width: 600px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Navigation Arrows */
+.swiper-button-next,
+.swiper-button-prev {
+    color: white;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.swiper-button-next:after,
+.swiper-button-prev:after {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Pagination */
+.swiper-pagination-bullet {
+    background: white;
+    opacity: 0.7;
+    width: 12px;
+    height: 12px;
+    margin: 0 8px !important;
+}
+
+.swiper-pagination-bullet-active {
+    background: #3b82f6; /* Primary color */
+    opacity: 1;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .main-slider .swiper-slide {
+        height: 400px;
+    }
+    
+    .swiper-slide-content {
+        left: 5%;
+        right: 5%;
+        text-align: center;
+    }
+}
+
+/* .group:hover h3,
+.group:hover p {
+    color: #ffffff;
+} */
+
+@keyframes scaleUp {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.2);
+    }
+}
+
+.group-hover\:scale-120:hover {
+    animation: scaleUp 0.3s forwards;
+}
+
+@keyframes slideDown {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.search-slide-down {
+    animation: slideDown 0.3s forwards;
+}
+
+/* Product Banner Section */
+#product-banners {
+    padding: 60px 0;
+}
+
+.category-banner {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.category-banner:hover {
+    transform: translateY(-5px);
+}
+
+.category-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.category-banner:hover img {
+    transform: scale(1.05);
+}
+
+.category-banner .absolute {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.category-banner h2 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.category-banner a {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+/* home page */
+.main-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.main-slider .swiper-slide {
+    position: relative;
+    text-align: center;
+}
+
+.main-slider .swiper-slide img {
+    width: 100%;
+    height: auto;
+    max-height: 800px;
+    object-fit: cover;
+}
+
+@media(min-width:1400px){
+    .main-slider .swiper-slide img {
+        max-height: inherit;
+    }
+}
+
+.main-slider .swiper-slide-content {
+    position: absolute;
+    bottom: 20%;
+}
+
+@media (max-width:640px) {
+    .main-slider .swiper-slide-content{
+        bottom: inherit;
+        padding: 10px;
+    }
+}
+
+.main-slider  .swiper-slide {
+    padding: 0;
+}
+
+@media(min-width: 1400px) {
+    .main-slider .swiper-slide-content {
+        position: absolute;
+        bottom: 20%;
+        left: 10%;
+        text-align: left;
+    }
+}
+
+#product-slider .swiper-button-prev, #product-slider .swiper-button-next{
+    color: #fff;
+}
+
+.brands-swiper-slider .swiper-button-prev, .brands-swiper-slider .swiper-button-next{
+    color: #006e9f;
+}
+
+.brands-swiper-slider .swiper-button-next{
+    right: 0;
+}
+
+.brands-swiper-slider .swiper-button-prev{
+    left: 0;
+}
+
+.swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 16px;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+    .swiper-slide {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 1023px) {
+
+    .swiper-button-prev,
+    .swiper-button-next {
+        display: none;
+    }
+}
+
+img.cursor-pointer:hover {
+    opacity: 0.8;
+}
+
+/* single product tabs */
+.tab {
+    padding: 0.5rem 1rem;
+    color: #010717; 
+    border-bottom-width: 2px;
+    border-color: transparent;
+    font-size: 1rem;
+    font-weight: 500; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.tab:hover {
+    color: #323232; 
+    border-color: #006e9f; 
+}
+.tab.active {
+    color: #006e9f; 
+    border-color: #006e9f;
+}
+.tab-content {
+    display: none;
+}
+.tab-content:not(.hidden) {
+    display: block;
+}
+
+
+.custom-checkbox {
+    appearance: none;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    padding: 0.5rem;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0.25rem;
+}
+
+.custom-checkbox:checked {
+    background-color: #006e9f;
+    border-color: #006e9f;
+}
+

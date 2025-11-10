@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Optique Médicale | Lunettes Solaires & Médicales</title>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon -->
+    <link rel="icon" type="icon" href="assets/images/favicon.png" />
+    <title>Home page</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">    
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+    <!-- Header -->
+  <div id="header-placeholder"></div>
+       <!-- Mobile menu -->
+    <nav id="mobile-menu-placeholder" class="mobile-menu hidden flex flex-col items-center space-y-8 lg:hidden">
+      <ul class="w-full">
+          <li><a href="index.html" class="hover:text-secondary font-bold block py-2">Home</a></li>
+
+          <!-- Men Dropdown -->
+          <li class="relative group" x-data="{ open: false }">
+              <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+                <span>Men</span>
+                <span @click.stop="open = !open">
+                    <i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i>
+                </span>
+              </a>
+              <ul class="mobile-dropdown-menu" x-show="open" x-transition class="space-y-2">
+                  <li><a href="shop.html" class="hover:text-secondary font-bold block pt-2 pb-3">Shop Men</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 1</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 2</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 3</a></li>
+              </ul>
+          </li>
+
+          <!-- Women Dropdown -->
+          <li class="relative group" x-data="{ open: false }">
+              <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+                    <span>Women</span>
+                    <span @click.stop="open = !open">
+                        <i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i>
+                    </span>
+              </a>
+              <ul class="mobile-dropdown-menu" x-show="open" x-transition class="pl-4 space-y-2">
+                  <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop Women</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 1</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 2</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 3</a></li>
+              </ul>
+          </li>
+
+          <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop</a></li>
+          <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Product</a></li>
+          <li><a href="404.html" class="hover:text-secondary font-bold block py-2">404 page</a></li>
+          <li><a href="checkout.html" class="hover:text-secondary font-bold block py-2">Checkout</a></li>
+      </ul>
+      <div class="flex flex-col mt-6 space-y-2 items-center">
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Register</a>
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Login</a>
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Cart -&nbsp;<span>5</span>&nbsp;items</a>
+      </div>
+      <!-- Search field -->
+      <div 
+          class="  top-full right-0 mt-2 w-full bg-white shadow-lg p-2 rounded">
+          <input type="text" class="w-full p-2 border border-gray-300 rounded"
+              placeholder="Search for products...">
+      </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative py-20 md:py-32 bg-cover bg-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/slu.jpg')">
+        <div class="container mx-auto px-4 text-center text-white">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Lunettes Solaires & Médicales</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                Alliez style, protection et correction pour une vision parfaite
+            </p>
+            <a href="#products" class="bg-primary hover:bg-primary-dark text-white font-semibold px-8 py-3 rounded-full inline-block transition duration-300">
+                Découvrir nos modèles
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Nos Lunettes</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Découvrez notre collection de lunettes alliant design, confort et performance
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Lunettes Solaires Classiques -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('assets/images/lunettes-solaires-classique.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lunettes Solaires Classiques</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Protection UV 100% avec un style intemporel pour toutes les occasions.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">À partir de 2990DZ</span>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-full text-sm font-semibold transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lunettes de Vue Design -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('assets/images/lunettes-vue-design.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lunettes de Vue Design</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Montures tendance avec verres correcteurs haute définition.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">À partir de 3990DZ</span>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-full text-sm font-semibold transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lunettes Sport -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('assets/images/lunettes-sport.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lunettes Sport</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Conçues pour les activités physiques avec maintien optimal et protection.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">À partir de 4490DZ</span>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-full text-sm font-semibold transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lunettes Écoliers -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('assets/images/lunettes-ecoliers.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lunettes Écoliers</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Montures résistantes et adaptées aux enfants avec verres incassables.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">À partir de 2490DZ</span>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-full text-sm font-semibold transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lunettes de Lecture -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('assets/images/lunettes-lecture.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lunettes de Lecture</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Confort optimal pour la lecture et les activités rapprochées.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">À partir de 1890DZ</span>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-full text-sm font-semibold transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lunettes de Luxe -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('assets/images/lunettes-luxe.jpg');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lunettes de Luxe</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Créations exclusives de marques prestigieuses pour un style affirmé.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-primary">À partir de 8990DZ</span>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-full text-sm font-semibold transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    
+    <script>
+    // Load header and footer
+    document.addEventListener("DOMContentLoaded", function() {
+        // Load header
+        fetch("Header.html")
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById("header-placeholder").innerHTML = html;
+                // Re-initialize any header-specific scripts if needed
+            })
+            .catch(error => console.error("Error loading header:", error));
+            
+        // Load footer
+        fetch("Footer.html")
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById("footer-placeholder").innerHTML = html;
+            })
+            .catch(error => console.error("Error loading footer:", error));
+            
+        // Initialize any page-specific scripts
+        initPage();
+        
+        // Initialize Swiper if needed
+        if (typeof Swiper !== 'undefined') {
+            new Swiper('.swiper-container', {
+                loop: true,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+            });
+        }
+    });
+    
+    function initPage() {
+        // Initialize any page-specific JavaScript here
+        console.log("Lunettes page initialized");
+        
+        // Add any custom JavaScript for this page here
+    }
+    </script>
+</body>
+</html>

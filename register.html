@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inscription et connexion à Royal Optique Médicale - Votre vision, notre priorité">
+    <!-- Favicon -->
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">    
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <style>
+        /* Apply Manrope font to the entire page */
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        :root {
+    /* Dior-inspired color palette adapted for blue theme */
+    --dior-black: #002434;       
+    --dior-white: #FFFFFF;         
+    --dior-beige: #f8f8f7;       
+    --dior-gold: #f8f8f7;          
+    --dior-sand: #E8D9C5;          
+    --dior-gray: #006e9f;          
+    --dior-light-gray: #F8F8F8;
+    
+    /* Font family */
+    --font-manrope: 'Manrope', sans-serif;
+    
+    /* Primary color adjusted to match blue background */
+    --primary-500: #006e9f;        
+    --primary-600: #005780;        
+    --accent: var(--dior-gold);    
+    --muted: #fcfcfc;              /* رمادي هادئ للخطوط الثانوية */
+    --card-bg: var(--dior-white);  /* خلفية البطاقات */
+    --glass: rgba(255, 255, 255, 0.8); /* تأثير زجاجي شفاف */
+    --radius-lg: 4px;              /* تقريب أكبر قليلاً */
+    --radius-md: 2px;              /* تقريب متوسط */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Typography */
+    --font-sans: var(--font-manrope);
+    --font-heading: var(--font-manrope);
+    --font-body: var(--font-manrope);
+
+    /* Form specific colors */
+    --input-border: #B0C4D0;       /* أزرق فاتح متناسق */
+    --input-focus: var(--dior-gold); /* التركيز بالذهب */
+    --input-text: #111827;         /* نص أساسي */
+    --input-placeholder: #9CA3AF;  /* نص placeholder */
+    --label-color: #4B5563;        /* لون العلامة */
+}
+
+
+      /* Page background */
+      #register-login-page {
+        background: var(--dior-beige);
+        min-height: 100vh;
+        padding: 2rem 0;
+        position: relative;
+        overflow: hidden;
+        font-family: 'Manrope', sans-serif;
+        color: var(--dior-black);
+        letter-spacing: 0.5px;
+        line-height: 1.7;
+      }
+
+      /* Minimal decorative elements */
+      .decor-line {
+        position: absolute;
+        background: var(--dior-gold);
+        opacity: 0.3;
+        pointer-events: none;
+        z-index: 1;
+      }
+      
+      .decor-1 { 
+        width: 1px;
+        height: 100%;
+        right: 15%;
+        top: 0;
+      }
+      
+      .decor-2 { 
+        width: 1px;
+        height: 100%;
+        left: 15%;
+        top: 0;
+      }
+
+      /* Card */
+      .auth-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-radius: 0;
+        overflow: hidden;
+        position: relative;
+        transition: var(--transition);
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 2.5rem;
+        text-align: center;
+      }
+      
+      .auth-card:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      
+      .auth-card h2 {
+        font-size: 1.5rem;
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        position: relative;
+        padding-bottom: 1rem;
+      }
+      
+      .auth-card h2:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 1px;
+        background: var(--dior-gold);
+      }
+
+      /* Inputs */
+      .form-control {
+        width: 100%;
+        padding: 0.9rem 1.25rem 0.9rem 2.5rem;
+        border: none;
+        border-bottom: 1px solid var(--input-border);
+        background: transparent;
+        font-size: 0.95rem;
+        color: var(--input-text);
+        font-family: 'Manrope', sans-serif;
+        transition: var(--transition);
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.5px;
+        border-radius: 0;
+      }
+      
+      .form-control:focus {
+        outline: none;
+        border-color: var(--input-focus);
+        box-shadow: 0 1px 0 0 var(--input-focus);
+        background: transparent;
+      }
+      
+      .form-control::placeholder {
+        color: var(--input-placeholder);
+        font-weight: 300;
+      }
+
+      /* Icons inside inputs */
+      .input-icon { 
+        position: absolute; 
+        left: 0; 
+        top: 50%; 
+        transform: translateY(-50%); 
+        color: var(--dior-gray); 
+        font-size: 1rem;
+        width: 1.5rem;
+        text-align: center;
+        transition: var(--transition);
+      }
+      
+      .form-control:focus + .input-icon {
+        color: var(--dior-gold);
+      }
+
+      /* Buttons */
+      .btn-auth {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 1rem 2rem;
+        border: 1px solid var(--dior-black);
+        background: var(--dior-black);
+        color: var(--dior-white);
+        font-family: 'Manrope', sans-serif;
+        font-weight: 500;
+        font-size: 0.85rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: var(--transition);
+        margin: 1.5rem 0 0.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .btn-auth:hover {
+        background: transparent;
+        color: var(--dior-black);
+      }
+      
+      .btn-auth:active {
+        transform: translateY(1px);
+      }
+
+      /* Small helpers */
+      .auth-divider {
+        display: flex;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 2rem 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: 'Manrope', sans-serif;
+      }
+      
+      .auth-divider::before,
+      .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e0e0e0;
+      }
+      
+      .auth-divider span {
+        padding: 0 1rem;
+      }
+
+      .form-footer {
+        margin-top: 2rem;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-family: 'Manrope', sans-serif;
+      }
+      
+      .form-footer a {
+        color: var(--dior-black);
+        text-decoration: none;
+        position: relative;
+        transition: var(--transition);
+      }
+      
+      .form-footer a:after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: var(--dior-black);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s ease;
+      }
+      
+      .form-footer a:hover:after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      /* Cards area */
+      .feature-card{ background:#fff; border-radius:14px; padding:1.35rem; text-align:center; border:1px solid #f0f4fb; box-shadow:0 8px 24px rgba(12,20,40,0.02); transition: transform .22s ease, box-shadow .22s ease }
+      .feature-card:hover{ transform:translateY(-6px); box-shadow:0 20px 40px rgba(12,20,40,0.05)}
+
+      /* Password strength */
+      .password-strength {
+        height: 1px;
+        background: #f0f0f0;
+        overflow: hidden;
+        margin: 0.5rem 0 1.5rem;
+        position: relative;
+      }
+      
+      .password-strength::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--dior-gold);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+      }
+      
+      .password-strength > span {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: var(--dior-black);
+        transition: width 0.4s ease;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        #register-login-page {
+          padding: 1.5rem 0;
+        }
+        
+        .decor-1,
+        .decor-2 {
+          display: none;
+        }
+        
+        .auth-card {
+          padding: 2rem 1.5rem;
+        }
+        
+        .form-control {
+          font-size: 1rem;
+        }
+      }
+
+      /* Focus styles */
+      :focus-visible {
+        outline: 1px solid var(--dior-black);
+        outline-offset: 2px;
+      }
+      
+      /* Utility classes */
+      .text-gold {
+        color: var(--dior-gold);
+      }
+      
+      .uppercase {
+        text-transform: uppercase;
+      }
+      
+      .tracking-wider {
+        letter-spacing: 1px;
+      }
+      
+      .text-xs {
+        font-size: 0.75rem;
+      }
+    </style>
+    <style>
+    /* Minimal French Luxury — global typography refinement */
+    h1, h2, h3 {
+      letter-spacing: 0.6px;
+    }
+    p {
+      color: rgba(0,0,0,0.78);
+      line-height: 1.65;
+    }
+    .text-primary {
+      color: #006e9f !important;
+      opacity: 0.92;
+    }
+    input, button, select, textarea {
+      border-radius: 6px !important;
+      letter-spacing: 0.4px;
+      padding: 0.75rem 1rem !important; /* vertical luxury spacing */
+      line-height: 1.4 !important;
+    }
+  </style>
+</head>
+  <body>
+    <!-- Header placeholder (do not modify) -->
+    <div id="header-placeholder"></div>
+    <!-- Mobile menu -->
+    <nav id="mobile-menu-placeholder" class="mobile-menu hidden flex flex-col items-center space-y-8 lg:hidden">
+      <ul class="w-full">
+          <li><a href="index.html" class="hover:text-secondary font-bold block py-2">Home</a></li>
+
+          <!-- Men Dropdown -->
+          <li class="relative group" x-data="{ open: false }">
+              <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+                <span>Men</span>
+                <span @click.stop="open = !open">
+                    <i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i>
+                </span>
+              </a>
+              <ul class="mobile-dropdown-menu" x-show="open" x-transition class="space-y-2">
+                  <li><a href="shop.html" class="hover:text-secondary font-bold block pt-2 pb-3">Shop Men</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 1</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 2</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 3</a></li>
+              </ul>
+          </li>
+
+          <!-- Women Dropdown -->
+          <li class="relative group" x-data="{ open: false }">
+              <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+                    <span>Women</span>
+                    <span @click.stop="open = !open">
+                        <i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i>
+                    </span>
+              </a>
+              <ul class="mobile-dropdown-menu" x-show="open" x-transition class="pl-4 space-y-2">
+                  <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop Women</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 1</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 2</a></li>
+                  <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 3</a></li>
+              </ul>
+          </li>
+
+          <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop</a></li>
+          <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Product</a></li>
+          <li><a href="404.html" class="hover:text-secondary font-bold block py-2">404 page</a></li>
+          <li><a href="checkout.html" class="hover:text-secondary font-bold block py-2">Checkout</a></li>
+      </ul>
+      <div class="flex flex-col mt-6 space-y-2 items-center">
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Register</a>
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Login</a>
+          <a href="register.html"
+              class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Cart -&nbsp;<span>5</span>&nbsp;items</a>
+      </div>
+      <!-- Search field -->
+      <div 
+          class="  top-full right-0 mt-2 w-full bg-white shadow-lg p-2 rounded">
+          <input type="text" class="w-full p-2 border border-gray-300 rounded"
+              placeholder="Search for products...">
+      </div>
+    </nav>
+    <!-- Decorative shapes -->
+    <div class="decor-line decor-1" aria-hidden="true"></div>
+    <div class="decor-line decor-2" aria-hidden="true"></div>
+
+    <!-- Mobile menu placeholder (kept as-is, do not remove) -->
+    <nav id="mobile-menu-placeholder" class="mobile-menu hidden flex flex-col items-center space-y-8 lg:hidden" aria-hidden="true">
+      <!-- content preserved as provided (links kept intact) -->
+      <ul class="w-full">
+        <li><a href="index.html" class="hover:text-secondary font-bold block py-2">Home</a></li>
+        <li class="relative group" x-data="{ open: false }">
+          <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+            <span>Men</span>
+            <span @click.stop="open = !open"><i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i></span>
+          </a>
+          <ul class="mobile-dropdown-menu" x-show="open" x-transition class="space-y-2">
+            <li><a href="shop.html" class="hover:text-secondary font-bold block pt-2 pb-3">Shop Men</a></li>
+            <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 1</a></li>
+            <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 2</a></li>
+            <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Men item 3</a></li>
+          </ul>
+        </li>
+        <li class="relative group" x-data="{ open: false }">
+          <a @click="open = !open; $event.preventDefault()" class="hover:text-secondary font-bold block py-2 flex justify-center items-center cursor-pointer">
+            <span>Women</span>
+            <span @click.stop="open = !open"><i :class="open ? 'fas fa-chevron-up text-xs ml-2' : 'fas fa-chevron-down text-xs ml-2'"></i></span>
+          </a>
+          <ul class="mobile-dropdown-menu" x-show="open" x-transition class="pl-4 space-y-2">
+            <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop Women</a></li>
+            <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 1</a></li>
+            <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 2</a></li>
+            <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Women item 3</a></li>
+          </ul>
+        </li>
+        <li><a href="shop.html" class="hover:text-secondary font-bold block py-2">Shop</a></li>
+        <li><a href="single-product-page.html" class="hover:text-secondary font-bold block py-2">Product</a></li>
+        <li><a href="404.html" class="hover:text-secondary font-bold block py-2">404 page</a></li>
+        <li><a href="checkout.html" class="hover:text-secondary font-bold block py-2">Checkout</a></li>
+      </ul>
+
+      <div class="flex flex-col mt-6 space-y-2 items-center">
+        <a href="register.html" class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Register</a>
+        <a href="register.html" class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Login</a>
+        <a href="register.html" class="bg-primary hover:bg-transparent text-white hover:text-primary border border-primary font-semibold px-4 py-2 rounded-full inline-block flex items-center justify-center min-w-[110px]">Cart -&nbsp;<span>5</span>&nbsp;items</a>
+      </div>
+
+      <div class="top-full right-0 mt-2 w-full bg-white shadow-lg p-2 rounded">
+        <input type="text" class="w-full p-2 border border-gray-300 rounded focus-ring" placeholder="Search for products...">
+      </div>
+    </nav>
+
+    <!-- Register and Login Section -->
+    <section id="register-login-page" aria-labelledby="page-title">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+
+
+          <!-- Toggle -->
+          <div class="flex justify-center mb-8" data-aos="fade-up" data-aos-delay="100">
+            <div class="inline-flex rounded-full bg-gray-100 p-1 shadow-sm">
+              <button id="show-login" class="px-6 py-2 rounded-full font-medium transition-all duration-300 focus:outline-none bg-primary text-white focus-ring">Connexion</button>
+              <button id="show-register" class="px-6 py-2 rounded-full font-medium text-gray-600 hover:text-primary transition-all duration-300 focus:outline-none">Inscription</button>
+            </div>
+          </div>
+
+          <!-- Login Form -->
+          <div id="login-form" class="auth-card max-w-md mx-auto p-8 mb-8" data-aos="fade-up" data-aos-delay="150" role="region" aria-labelledby="login-title">
+            <h2 id="login-title" class="text-2xl font-bold text-gray-800 mb-6 text-center">Connexion à votre compte</h2>
+
+            <div class="social-auth" aria-hidden="false">
+              <a href="#" class="social-btn bg-facebook" title="Se connecter avec Facebook" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-btn bg-google" title="Se connecter avec Google" aria-label="Google">
+                <i class="fab fa-google"></i>
+              </a>
+              <a href="#" class="social-btn bg-twitter" title="Se connecter avec Twitter" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+              </a>
+            </div>
+
+            <div class="auth-divider" aria-hidden="true">ou</div>
+
+            <form id="loginForm" class="mt-6" novalidate>
+              <div class="mb-5 relative">
+                <label for="login-email" class="sr-only">Adresse email</label>
+                <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
+                <input type="email" id="login-email" class="form-control focus-ring" placeholder="votre@email.com" required aria-required="true">
+              </div>
+
+              <div class="mb-5 relative">
+                <label for="login-password" class="sr-only">Mot de passe</label>
+                <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                <input type="password" id="login-password" class="form-control focus-ring" placeholder="••••••••" required aria-required="true">
+                <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none" id="toggleLoginPassword" aria-label="Afficher le mot de passe">
+                  <i class="far fa-eye"></i>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                  <input type="checkbox" id="remember-me" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" />
+                  <label for="remember-me" class="ml-2 block text-sm text-gray-700">Se souvenir de moi</label>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full btn-auth mb-4" aria-label="Se connecter"><span class="relative z-10">Se connecter</span></button>
+
+              <div class="form-footer">
+                <p>Vous n'avez pas de compte ? <a href="#" id="switch-to-register" class="toggle-label">S'inscrire</a></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Register Form -->
+          <div id="register-form" class="auth-card max-w-md mx-auto p-8 mb-8 hidden" data-aos="fade-up" data-aos-delay="150" role="region" aria-labelledby="register-title">
+
+            <div class="mt-8 border-t border-b border-gray-100 py-6 relative">
+              <div class="relative z-10">
+                
+
+            <div class="text-center mb-6">
+              <h2 id="register-title" class="text-2xl font-bold text-gray-800 mb-2">Créer un compte</h2>
+              <p class="text-gray-500">Remplissez le formulaire ci-dessous pour commencer</p>
+            </div>
+
+            <form id="registerForm" class="mt-6" novalidate>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                <div class="relative">
+                  <label for="first-name" class="sr-only">Prénom</label>
+                  <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                  <input type="text" id="first-name" class="form-control focus-ring" placeholder="Votre prénom" required>
+                </div>
+                <div class="relative">
+                  <label for="last-name" class="sr-only">Nom</label>
+                  <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                  <input type="text" id="last-name" class="form-control focus-ring" placeholder="Votre nom" required>
+                </div>
+              </div>
+
+              <div class="mb-5 relative">
+                <label for="register-email" class="sr-only">Adresse email</label>
+                <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
+                <input type="email" id="register-email" class="form-control focus-ring" placeholder="votre@email.com" required>
+              </div>
+
+              <div class="mb-5 relative">
+                <label for="phone" class="sr-only">Téléphone (optionnel)</label>
+                <i class="fas fa-phone-alt input-icon" aria-hidden="true"></i>
+                <input type="tel" id="phone" class="form-control focus-ring" placeholder="+33 6 12 34 56 78">
+              </div>
+
+              <div class="mb-5 relative">
+                <label for="register-password" class="sr-only">Mot de passe</label>
+                <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                <input type="password" id="register-password" class="form-control focus-ring" placeholder="••••••••" required>
+                <div class="password-strength mt-3" aria-hidden="true"><span style="width:0%"></span></div>
+                <div class="text-xs text-gray-500 mt-2">Le mot de passe doit contenir au moins 8 caractères, une majuscule et un chiffre</div>
+              </div>
+
+              <div class="mb-6 relative">
+                <label for="register-confirm-password" class="sr-only">Confirmer le mot de passe</label>
+                <i class="fas fa-lock input-icon" aria-hidden="true"></i>
+                <input type="password" id="register-confirm-password" class="form-control focus-ring" placeholder="••••••••" required>
+                <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none" id="toggleRegisterPassword" aria-label="Afficher le mot de passe">
+                  <i class="far fa-eye"></i>
+                </button>
+                <div id="password-match" class="text-xs mt-1" aria-live="polite"></div>
+              </div>
+
+              <div class="flex items-center mb-6">
+                <input type="checkbox" id="terms" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" required>
+                <label for="terms" class="ml-2 block text-sm text-gray-700">J'accepte les <a href="#" class="text-primary hover:underline">conditions d'utilisation</a> et la <a href="#" class="text-primary hover:underline">politique de confidentialité</a></label>
+              </div>
+
+              <button type="submit" class="w-full btn-auth mb-4">S'inscrire</button>
+
+              <div class="form-footer">
+                <p>Vous avez déjà un compte ? <a href="#" id="switch-to-login" class="toggle-label">Se connecter</a></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Additional Info -->
+          <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="200">
+            <div class="inline-flex items-center justify-center w-14 h-14 bg-blue-50 rounded-full mb-4">
+              <i class="fas fa-star text-blue-500 text-xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer placeholder (do not modify) -->
+    <div id="footer-placeholder"></div>
+
+    <script>
+      // load header + footer (kept as original)
+      Promise.all([
+        fetch("header.html").then(r => r.text()),
+        fetch("footer.html").then(r => r.text())
+      ])
+      .then(([header, footer]) => {
+        document.getElementById("header-placeholder").innerHTML = header;
+        document.getElementById("footer-placeholder").innerHTML = footer;
+      })
+      .catch(err => console.error("Include error:", err));
+    </script>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Alpine.js for interactivity -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <!-- Custom Scripts -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        AOS.init({ duration:800, once:true, easing:'ease-in-out', offset:100 });
+
+        // Toggle between login and register forms
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showLoginBtn = document.getElementById('show-login');
+        const showRegisterBtn = document.getElementById('show-register');
+        const switchToRegister = document.getElementById('switch-to-register');
+        const switchToLogin = document.getElementById('switch-to-login');
+
+        function showLogin() {
+          loginForm.classList.remove('hidden');
+          registerForm.classList.add('hidden');
+          showLoginBtn.classList.add('bg-primary','text-white');
+          showLoginBtn.classList.remove('text-gray-600');
+          showRegisterBtn.classList.remove('bg-primary','text-white');
+          showRegisterBtn.classList.add('text-gray-600');
+          showLoginBtn.focus();
+        }
+
+        function showRegister(){
+          loginForm.classList.add('hidden');
+          registerForm.classList.remove('hidden');
+          showRegisterBtn.classList.add('bg-primary','text-white');
+          showRegisterBtn.classList.remove('text-gray-600');
+          showLoginBtn.classList.remove('bg-primary','text-white');
+          showLoginBtn.classList.add('text-gray-600');
+          showRegisterBtn.focus();
+        }
+
+        showLoginBtn.addEventListener('click', showLogin);
+        showRegisterBtn.addEventListener('click', showRegister);
+
+        switchToRegister.addEventListener('click', function(e){ e.preventDefault(); showRegister(); registerForm.scrollIntoView({behavior:'smooth'}); });
+        switchToLogin.addEventListener('click', function(e){ e.preventDefault(); showLogin(); loginForm.scrollIntoView({behavior:'smooth'}); });
+
+        // Password visibility toggles
+        const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+        const loginPassword = document.getElementById('login-password');
+        const toggleRegisterPassword = document.getElementById('toggleRegisterPassword');
+        const registerPassword = document.getElementById('register-password');
+        const confirmPassword = document.getElementById('register-confirm-password');
+
+        function togglePassword(input, button){
+          const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+          input.setAttribute('type', type);
+          const icon = button.querySelector('i');
+          if(icon){ icon.classList.toggle('fa-eye'); icon.classList.toggle('fa-eye-slash'); }
+        }
+
+        if(toggleLoginPassword) toggleLoginPassword.addEventListener('click', () => togglePassword(loginPassword, toggleLoginPassword));
+        if(toggleRegisterPassword) toggleRegisterPassword.addEventListener('click', () => togglePassword(registerPassword, toggleRegisterPassword));
+
+        // Password strength
+        const strengthBar = document.querySelector('.password-strength > span');
+        if(strengthBar && registerPassword){
+          registerPassword.addEventListener('input', function(){
+            const pwd = this.value;
+            let strength = 0;
+            if(pwd.length >= 8) strength += 25;
+            if(/[A-Z]/.test(pwd)) strength += 25;
+            if(/[0-9]/.test(pwd)) strength += 25;
+            if(/[^A-Za-z0-9]/.test(pwd)) strength += 25;
+            strengthBar.style.width = strength + '%';
+            if(strength <= 25) strengthBar.style.background = '#ef4444';
+            else if(strength <= 50) strengthBar.style.background = '#f59e0b';
+            else if(strength <= 75) strengthBar.style.background = '#3b82f6';
+            else strengthBar.style.background = '#10b981';
+          });
+        }
+
+        // Confirm password validation
+        if(confirmPassword){
+          confirmPassword.addEventListener('input', function(){
+            const matchMessage = document.getElementById('password-match');
+            if(this.value === ''){ matchMessage.textContent = ''; return; }
+            if(registerPassword.value === this.value){ matchMessage.textContent = 'Les mots de passe correspondent'; matchMessage.className = 'text-xs mt-1 text-green-600'; }
+            else { matchMessage.textContent = 'Les mots de passe ne correspondent pas'; matchMessage.className = 'text-xs mt-1 text-red-600'; }
+          });
+        }
+
+        // Simple form handlers (placeholders)
+        document.getElementById('loginForm').addEventListener('submit', function(e){ e.preventDefault(); alert('Connexion réussie ! Redirection...'); });
+        document.getElementById('registerForm').addEventListener('submit', function(e){ e.preventDefault(); alert('Inscription réussie ! Bienvenue chez Royal Optique Médicale.'); });
+
+      });
+    </script>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
